@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Three — Michael Dong</title>
+
+  <!-- Reuse global styles -->
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../mediaqueries.css" />
+
+  <style>
+    /* ----- Project 3 local styling (scoped by id) ----- */
+    #project3 .hero {
+      max-width: 900px;
+      margin: 2rem auto 2.5rem;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+    #project3 .hero img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    #project3 .meta {
+      max-width: 760px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Masonry-ish gallery using CSS columns (simple + beautiful) */
+    #project3 .gallery {
+      max-width: 1100px;
+      margin: 0 auto;
+      column-count: 3;
+      column-gap: 1.25rem;
+    }
+    #project3 .card {
+      break-inside: avoid;
+      margin: 0 0 1.25rem;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: rgb(250, 250, 250);
+      border: rgba(0,0,0,0.10) 1px solid;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      cursor: zoom-in;
+    }
+    #project3 .card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+    }
+    #project3 .caption {
+      padding: 0.9rem 1rem;
+      font-size: 0.95rem;
+      color: rgb(85, 85, 85);
+    }
+
+    /* Responsive columns */
+    @media (max-width: 1200px) {
+      #project3 .gallery { column-count: 2; }
+    }
+    @media (max-width: 700px) {
+      #project3 .gallery { column-count: 1; }
+      #project3 .hero { margin: 1.5rem auto 2rem; }
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 9999;
+    }
+    #lightbox.open { display: flex; }
+
+    #lightbox .frame {
+      max-width: min(1100px, 92vw);
+      max-height: 86vh;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 56px 1fr 56px;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    #lightbox .imgwrap {
+      border-radius: 1rem;
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    #lightbox img {
+      width: 100%;
+      height: auto;
+      max-height: 86vh;
+      display: block;
+      object-fit: contain;
+      background: rgba(0,0,0,0.15);
+    }
+
+    #lightbox .ctrl {
+      user-select: none;
+      border-radius: 999px;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.10);
+      border: rgba(255,255,255,0.18) 1px solid;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    #lightbox .ctrl:hover {
+      background: rgba(255,255,255,0.16);
+    }
+
+    #lightbox .topbar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      gap: 10px;
+      z-index: 10000;
+    }
+    #lightbox .close {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.12);
+      border: rgba(255,255,255,0.18) 1px solid;
+      color: white;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    #lightbox .close:hover { background: rgba(255,255,255,0.18); }
+
+    #lightbox .counter {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.12);
+      border: rgba(255,255,255,0.18) 1px solid;
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 520px) {
+      #lightbox .frame { grid-template-columns: 44px 1fr 44px; }
+      #lightbox .ctrl { width: 44px; height: 44px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav id="desktop-nav">
+    <div class="logo">Michael Dong</div>
+    <div>
+      <ul class="nav-links">
+        <li><a href="../index.html#projects">← Back to Projects</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="project3">
+
+    <p class="section__text__p1">Project</p>
+    <h1 class="title">Project Three</h1>
+
+    <div class="meta">
+      A visual series focused on image composition, texture, and mood.
+      Click any image to view it full-screen.
+    </div>
+
+    <!-- Hero image (pick your best one) -->
+    <div class="hero">
+      <img src="../assets/project-3/img01.avif" alt="Project Three hero image" />
+    </div>
+
+    <!-- Gallery -->
+    <div class="gallery" id="gallery">
+      <!-- ✅ Replace filenames + captions with your actual images -->
+      <div class="card" data-full="../assets/project-3/img01.avif" data-caption="Image 01 — short caption.">
+        <img src="../assets/project-3/img01.avif" alt="Image 01" loading="lazy" />
+        <div class="caption">Image 01 — short caption.</div>
+      </div>
+
+      <div class="card" data-full="../assets/project-3/img02.avif" data-caption="Image 02 — short caption.">
+        <img src="../assets/project-3/img02.avif" alt="Image 02" loading="lazy" />
+        <div class="caption">Image 02 — short caption.</div>
+      </div>
+
+      <div class="card" data-full="../assets/project-3/img03.jpg" data-caption="Image 03 — short caption.">
+        <img src="../assets/project-3/img03.jpg" alt="Image 03" loading="lazy" />
+        <div class="caption">Image 03 — short caption.</div>
+      </div>
+
+      <!-- 复制更多 .card 块即可 -->
+    </div>
+
+    <div class="btn-container" style="margin-top: 2.5rem;">
+      <a class="btn btn-color-2" href="../index.html#projects">← Back</a>
+      <a class="btn btn-color-1" href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">
+        Top
+      </a>
+    </div>
+
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" aria-hidden="true">
+    <div class="topbar">
+      <div class="counter" id="lbCounter">1 / 1</div>
+      <div class="close" id="lbClose" title="Close (Esc)">✕</div>
+    </div>
+
+    <div class="frame" role="dialog" aria-modal="true">
+      <div class="ctrl" id="lbPrev" title="Previous (←)">‹</div>
+      <div class="imgwrap">
+        <img id="lbImg" src="" alt="Preview" />
+      </div>
+      <div class="ctrl" id="lbNext" title="Next (→)">›</div>
+    </div>
+  </div>
+
+  <script>
+    // ---- Lightbox logic (no external libs) ----
+    const cards = Array.from(document.querySelectorAll("#gallery .card"));
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbClose = document.getElementById("lbClose");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+    const lbCounter = document.getElementById("lbCounter");
+
+    let idx = 0;
+
+    function openLB(i) {
+      idx = i;
+      const full = cards[idx].dataset.full;
+      lbImg.src = full;
+      lbCounter.textContent = `${idx + 1} / ${cards.length}`;
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLB() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+      lbImg.src = "";
+    }
+
+    function prev() {
+      idx = (idx - 1 + cards.length) % cards.length;
+      openLB(idx);
+    }
+
+    function next() {
+      idx = (idx + 1) % cards.length;
+      openLB(idx);
+    }
+
+    cards.forEach((card, i) => {
+      card.addEventListener("click", () => openLB(i));
+    });
+
+    lbClose.addEventListener("click", closeLB);
+    lbPrev.addEventListener("click", (e) => { e.stopPropagation(); prev(); });
+    lbNext.addEventListener("click", (e) => { e.stopPropagation(); next(); });
+
+    // click outside image closes
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLB();
+    });
+
+    // keyboard controls
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLB();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") next();
+    });
+  </script>
+
+</body>
+</html>
